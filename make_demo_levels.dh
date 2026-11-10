@@ -12,7 +12,7 @@
 '     (d. h. der Sockel sperrt den Ausgang -> Chips sammeln ist noetig).
 ' Bei Verstoss: Meldung mit Levelname auf stderr, Rueckgabe 1, keine Datei.
 '
-'     dhrt run circuitrunner/make_demo_levels.dh [-- ausgabe.json]
+'     dhrt run spiele/circuitrunner/make_demo_levels.dh [-- ausgabe.json]
 '
 ' Bis 2026-09-14 make_demo_levels.py; die Ausgabe ist Byte fuer Byte dieselbe.
 IMPORT "json"

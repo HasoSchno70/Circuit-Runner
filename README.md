@@ -105,7 +105,7 @@ zeichnet jede Kachel/Figur per `DRAWIMAGEPART(sheet, code)`. Dazu schreibt es
 zum Nachsehen).
 
 ```
-dhrt run circuitrunner/make_tiles.dh
+dhrt run spiele/circuitrunner/make_tiles.dh
 ```
 
 Bis 2026-09-14 war das `make_tiles.py` mit PIL. Die Drachenhauch-Fassung
@@ -193,7 +193,7 @@ Gegenserver).
 ([kenney.nl](https://kenney.nl/assets/interface-sounds)), Lizenz **CC0 1.0**
 (Public Domain, keine Attribution nötig) — als WAV in `assets/sfx/` eingecheckt.
 Fehlt der Ordner, fallen die Effekte auf prozedurale Synth-Töne zurück.
-Aktualisieren: `dhrt run circuitrunner/download_sfx.dh`.
+Aktualisieren: `dhrt run spiele/circuitrunner/download_sfx.dh`.
 
 **Hintergrundmusik:** nahtlos loopende CC0-Chiptunes von **Juhani Junkala**
 ([archive.org](https://archive.org/details/JuhaniJunkalafiveactionchiptunes),
@@ -201,7 +201,7 @@ CC0 1.0) als OGG in `assets/music/`: Titel-Loop in den Menüs, drei Level-Loops
 die **pro Level rotieren** (`level1..3`, `cur_level MOD 3`) für Abwechslung, und
 ein Ending-Track, wenn alle Level geschafft sind. Mit **M** an/aus, Lautstärke
 `MUS_VOL` in der `.dh`. Fehlt der Ordner, läuft das Spiel still weiter.
-Aktualisieren: `dhrt run circuitrunner/download_music.dh`.
+Aktualisieren: `dhrt run spiele/circuitrunner/download_music.dh`.
 
 **Lautstärke:** im HUD (rechtes Panel) gibt es während des Spiels zwei Slider
 „Musik" und „Effekte" — getrennt regelbar über die Audio-Busse
