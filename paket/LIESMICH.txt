@@ -58,7 +58,7 @@ More levels
 
 Lizenz / Licence: MIT oder/or Apache-2.0 (LICENSE-MIT, LICENSE-APACHE).
 Musik / Music: Juhani Junkala (CC0). Klaenge / Sounds: Kenney (CC0).
-Schrift / Font: Roboto (Apache-2.0). Siehe/see assets/*/CREDITS.txt.
+Schrift / Font: Roboto (Apache-2.0). Siehe/see CREDITS*.txt in assets.
 Bestandteile der Laufzeit / Runtime components: THIRD-PARTY-NOTICES.txt
 
 "Chip's Challenge" ist eine Marke ihrer Rechteinhaber; dieses Spiel ist davon
