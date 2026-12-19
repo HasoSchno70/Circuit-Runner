@@ -1,0 +1,61 @@
+# Prueft Circuit Runner gegen die neueste freigegebene Fassung von Drachenhauch.
+#
+# - `dhrt --check` ueber alle .dh: Tippfehler, unbekannte Namen, Typen
+# - `dhrt test tests/pruef`: Regeln, Aufnahmen, Konverter, Demo-Level, Kacheln.
+#   Das Spiel braucht dafuer ein Fenster; xvfb stellt einen Bildschirm, Mesa
+#   rechnet OpenGL in Software.
+#
+# Jeden Montag laeuft die Pruefung auch ohne Aenderung, damit eine neue
+# Drachenhauch-Fassung, die etwas bricht, auffaellt.
+
+name: Pruefen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bibliotheken fuer dhrt und ein Bildschirm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libasound2t64 libgtk-3-0t64 libudev1 libgl1 libegl1 libgles2 libx11-6 libxrandr2 libxi6 libxinerama1 libxcursor1 libwayland-client0 libxkbcommon0
+
+      - name: Drachenhauch holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo HasoSchno70/Drachenhauch --pattern '*linux-x86_64.tar.gz' --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/*.tar.gz -C "$RUNNER_TEMP"
+          DHRT="$(find "$RUNNER_TEMP" -type f -name dhrt | head -n 1)"
+          chmod +x "$DHRT"
+          echo "DHRT=$DHRT" >> "$GITHUB_ENV"
+          "$DHRT" --version
+
+      # --check endet immer mit 0 und meldet Befunde als JSON.
+      - name: dhrt --check
+        run: |
+          fehler=0
+          for f in *.dh; do
+            aus="$("$DHRT" --check "$f")"
+            echo "$f: $aus"
+            if echo "$aus" | grep -q '"severity":"error"'; then fehler=1; fi
+          done
+          exit $fehler
+
+      - name: Pruefsammlungen
+        env:
+          DHRT_NO_AUDIO: "1"
+        run: xvfb-run -a -s "-screen 0 1280x1024x24" "$DHRT" test tests/pruef
