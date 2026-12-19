@@ -26,6 +26,13 @@ fan-made level sets (`.dat`/`.ccl`) can be converted and played.
 
 ## Playing
 
+**Windows and Linux:** download the game from the
+[release page](https://github.com/HasoSchno70/Circuit-Runner/releases/latest),
+unpack it, start `CircuitRunner`. Nothing is installed. The Windows program is
+not signed; if SmartScreen steps in, choose *More info* and *Run anyway*.
+
+**From the source, also on macOS:**
+
 1. Get **Drachenhauch 2026.62 or newer** from its
    [download page](https://github.com/HasoSchno70/Drachenhauch/releases/latest)
    (Windows, macOS, Linux). It contains the runtime `dhrt` and the IDE.
@@ -38,7 +45,7 @@ fan-made level sets (`.dat`/`.ccl`) can be converted and played.
 dhrt run circuitrunner.dh
 ```
 
-To get a program of its own that runs without Drachenhauch installed:
+To build a program of its own from it, like the ones on the release page:
 
 ```
 dhrt --export circuitrunner.dh dist
@@ -69,7 +76,9 @@ itself, until you press a key and take over.
 
 Five levels of its own are included. For more, download a set, for example the
 freely available *Chip's Challenge Level Packs* from
-[bitbusters.club](https://bitbusters.club/), and convert it:
+[bitbusters.club](https://bitbusters.club/). In the downloaded game, drop the
+`.dat` file onto `LevelKonverter` (on Linux: `./LevelKonverter CCLP1.dat`). From
+the source:
 
 ```
 dhrt run convert_dat.dh -- path/to/CCLP1.dat

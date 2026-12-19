@@ -26,6 +26,14 @@ Fans (`.dat`/`.ccl`) lassen sich umwandeln und spielen.
 
 ## Spielen
 
+**Windows und Linux:** das Spiel von der
+[Release-Seite](https://github.com/HasoSchno70/Circuit-Runner/releases/latest)
+herunterladen, entpacken, `CircuitRunner` starten. Installiert wird nichts. Das
+Windows-Programm ist nicht signiert; meldet sich SmartScreen, auf *Weitere
+Informationen* und *Trotzdem ausführen* klicken.
+
+**Aus dem Quelltext, auch unter macOS:**
+
 1. **Drachenhauch 2026.62 oder neuer** von der
    [Download-Seite](https://github.com/HasoSchno70/Drachenhauch/releases/latest)
    holen (Windows, macOS, Linux). Darin stecken die Laufzeit `dhrt` und die IDE.
@@ -38,7 +46,7 @@ Fans (`.dat`/`.ccl`) lassen sich umwandeln und spielen.
 dhrt run circuitrunner.dh
 ```
 
-Ein eigenständiges Programm, das auch ohne Drachenhauch läuft, entsteht mit
+Ein eigenständiges Programm wie auf der Release-Seite entsteht mit
 
 ```
 dhrt --export circuitrunner.dh dist
@@ -69,7 +77,9 @@ von selbst, bis du eine Taste drückst und übernimmst.
 
 Fünf eigene Level liegen bei. Für mehr lädst du ein Set herunter, etwa die frei
 erhältlichen *Chip's Challenge Level Packs* von
-[bitbusters.club](https://bitbusters.club/), und wandelst es um:
+[bitbusters.club](https://bitbusters.club/). Im heruntergeladenen Spiel ziehst
+du die `.dat`-Datei auf `LevelKonverter` (Linux: `./LevelKonverter CCLP1.dat`).
+Aus dem Quelltext:
 
 ```
 dhrt run convert_dat.dh -- pfad/zu/CCLP1.dat
