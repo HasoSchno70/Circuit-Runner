@@ -4,3 +4,5 @@
 levels/_downloaded/
 # aufgezeichnete Loesungen (F5) -- gehoeren dem Spieler, nicht dem Repo
 loesung_*.txt
+# dhrt --export circuitrunner.dh dist
+dist/

@@ -8,7 +8,7 @@
 ' vergroesserte sie pixelig). Dazu assets/tiles.json (Code -> Name) und assets/_contact.png
 ' (Kontaktbogen der ersten 160 Zellen mit ihrer Nummer).
 '
-'     dhrt run spiele/circuitrunner/make_tiles.dh [-- zielordner]
+'     dhrt run make_tiles.dh [-- zielordner]
 '
 ' Bis 2026-09-14 make_tiles.py (PIL). Pixelgleich ist das Ergebnis nicht -- PIL
 ' rastert und verkleinert anders --, gezeichnet wird aber dieselbe Szene mit

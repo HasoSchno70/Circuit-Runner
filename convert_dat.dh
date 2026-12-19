@@ -4,7 +4,7 @@
 ' World / CCEdit nutzen, das auf Fansites verbreitet ist) und schreibt ein
 ' selbstbeschreibendes JSON-Set, das die Engine direkt laedt.
 '
-'     dhrt run spiele/circuitrunner/convert_dat.dh -- pfad/zu/CHIPS.dat [ausgabe.json]
+'     dhrt run convert_dat.dh -- pfad/zu/CHIPS.dat [ausgabe.json]
 '
 ' Ohne Ausgabe landet das Set in levels/<name>.json neben diesem Programm.
 ' Format-Referenz: www.seasip.info/ccfile.html . Die Tile-Codes (0x00..0x6F)
@@ -265,7 +265,7 @@ END FUNCTION
 
 IF ARGC() < 1 THEN
     PRINT "DAT/CCL -> JSON-Konverter fuer CIRCUIT RUNNER"
-    PRINT "    dhrt run spiele/circuitrunner/convert_dat.dh -- pfad/zu/CHIPS.dat [ausgabe.json]"
+    PRINT "    dhrt run convert_dat.dh -- pfad/zu/CHIPS.dat [ausgabe.json]"
     EXIT(1)
 END IF
 DIM quelle AS STRING : quelle = vomAufrufer$(ARG$(0))

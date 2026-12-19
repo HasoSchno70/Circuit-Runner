@@ -1,0 +1,7 @@
+# Zeilenenden automatisch normalisieren (LF im Repo), wie in Drachenhauch
+* text=auto
+
+# Die Werkzeuge schreiben diese Dateien mit LF, und die Pruefungen vergleichen
+# sie Byte fuer Byte -- auch in einem Windows-Klon mit autocrlf.
+assets/tiles.json text eol=lf
+levels/circuit_runner.json text eol=lf

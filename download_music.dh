@@ -7,7 +7,7 @@
 ' Die OGGs sind ~1 MB und CC0, daher direkt mit eingecheckt -- dieses Programm
 ' dient der Reproduzierbarkeit. Aufruf:
 '
-'     dhrt run spiele/circuitrunner/download_music.dh [-- quell-adresse [zielordner]]
+'     dhrt run download_music.dh [-- quell-adresse [zielordner]]
 '
 ' Die beiden Argumente sind fuer Pruefungen (ein Gegenserver statt des Archivs).
 ' Bis 2026-09-14 download_music.py.

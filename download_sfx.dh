@@ -8,7 +8,7 @@
 ' Die WAVs sind klein und CC0, daher direkt mit eingecheckt -- dieses Programm
 ' dient der Reproduzierbarkeit / zum Aktualisieren. Aufruf:
 '
-'     dhrt run spiele/circuitrunner/download_sfx.dh [-- quell-adresse [zielordner]]
+'     dhrt run download_sfx.dh [-- quell-adresse [zielordner]]
 '
 ' Die beiden Argumente sind fuer Pruefungen (ein Gegenserver statt des CDN).
 ' Bis 2026-09-14 download_sfx.py.
