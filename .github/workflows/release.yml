@@ -1,0 +1,138 @@
+# Baut die fertigen Pakete (Windows, Linux x86_64 und ARM64).
+#
+# Von Hand (Actions, "Release", Run workflow): die Pakete haengen als Dateien
+# am Lauf. Auf ein Tag v<fassung> hin zusaetzlich ein Release-ENTWURF mit den
+# Notizen aus docs/release-<fassung>.md, den der Besitzer veroeffentlicht.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      fassung:
+        description: "Fassung im Dateinamen"
+        default: probe
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+env:
+  DRACHENHAUCH: v2026.62
+  DHRT_NO_AUDIO: "1"
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { laeufer: ubuntu-latest, system: linux-x86_64 }
+          - { laeufer: ubuntu-24.04-arm, system: linux-aarch64 }
+    runs-on: ${{ matrix.laeufer }}
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FASSUNG: ${{ inputs.fassung }}
+      SYSTEM: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Bibliotheken und ein Bildschirm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libasound2t64 libgtk-3-0t64 libudev1 libgl1 libegl1 libgles2 libx11-6 libxrandr2 libxi6 libxinerama1 libxcursor1 libwayland-client0 libxkbcommon0
+
+      - name: Drachenhauch holen
+        run: |
+          gh release download "$DRACHENHAUCH" -R HasoSchno70/Drachenhauch -p "*$SYSTEM.tar.gz" -p SHA256SUMS.txt -D "$RUNNER_TEMP/dh"
+          cd "$RUNNER_TEMP/dh"
+          sha256sum --check --ignore-missing --strict SHA256SUMS.txt
+          tar -xzf ./*.tar.gz
+          dhrt="$(find "$PWD" -type f -name dhrt | head -n 1)"
+          "$dhrt" --version
+          echo "DHRT=$dhrt" >> "$GITHUB_ENV"
+
+      - name: Packen
+        run: |
+          [[ "$GITHUB_REF" == refs/tags/v* ]] && FASSUNG="${GITHUB_REF_NAME#v}"
+          bash paket/packen.sh "$DHRT" "$FASSUNG" "$SYSTEM"
+
+      # So, wie es ein Spieler hat: aus dem Archiv, ohne Drachenhauch.
+      - name: Entpacken und starten
+        run: |
+          mkdir "$RUNNER_TEMP/spieler"
+          tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/spieler"
+          cd "$RUNNER_TEMP"/spieler/*/
+          DHRT_FRAMES=90 DHRT_SCREENSHOT="$GITHUB_WORKSPACE/dist/bild-$SYSTEM.png" \
+            xvfb-run -a -s "-screen 0 1280x800x24" ./CircuitRunner
+          test -s "$GITHUB_WORKSPACE/dist/bild-$SYSTEM.png"
+          ./LevelKonverter || true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paket-${{ matrix.system }}
+          path: dist/*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bild-${{ matrix.system }}
+          path: dist/*.png
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FASSUNG: ${{ inputs.fassung }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Drachenhauch installieren
+        shell: pwsh
+        run: |
+          gh release download $env:DRACHENHAUCH -R HasoSchno70/Drachenhauch -p 'Drachenhauch-IDE-Setup-*.exe' -p SHA256SUMS.txt -D "$env:RUNNER_TEMP/dh"
+          $setup = Get-ChildItem "$env:RUNNER_TEMP/dh/*.exe"
+          $soll = (Select-String -Path "$env:RUNNER_TEMP/dh/SHA256SUMS.txt" -SimpleMatch $setup.Name).Line.Split(' ')[0]
+          if ((Get-FileHash $setup).Hash -ne $soll) { throw "Pruefsumme von $($setup.Name) stimmt nicht" }
+          Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          & 'C:\Program Files\Drachenhauch-IDE\dhrt.exe' --version
+
+      - name: Packen
+        run: |
+          [[ "$GITHUB_REF" == refs/tags/v* ]] && FASSUNG="${GITHUB_REF_NAME#v}"
+          bash paket/packen.sh "/c/Program Files/Drachenhauch-IDE/dhrt.exe" "$FASSUNG" windows-x64
+
+      # Das Spiel selbst startet hier nicht: der Laeufer hat kein OpenGL.
+      - name: Konverter starten
+        run: dist/*/LevelKonverter.exe || true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paket-windows-x64
+          path: dist/*.zip
+
+  entwurf:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: paket-*
+          merge-multiple: true
+          path: dist
+      - name: Release-Entwurf
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fassung="${GITHUB_REF_NAME#v}"
+          cd dist && sha256sum Circuit-Runner-* > SHA256SUMS.txt && cd ..
+          gh release create "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" --draft \
+            --title "Circuit Runner $fassung" --notes-file "docs/release-$fassung.md"

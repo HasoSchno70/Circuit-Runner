@@ -5,3 +5,6 @@
 # sie Byte fuer Byte -- auch in einem Windows-Klon mit autocrlf.
 assets/tiles.json text eol=lf
 levels/circuit_runner.json text eol=lf
+
+*.sh text eol=lf
+paket/LIESMICH.txt text eol=crlf

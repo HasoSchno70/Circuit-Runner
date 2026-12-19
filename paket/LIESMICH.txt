@@ -1,0 +1,66 @@
+CIRCUIT RUNNER
+==============
+Geschrieben in Drachenhauch -- https://github.com/HasoSchno70/Drachenhauch
+
+(English below)
+
+Starten
+  Erst das Archiv ganz entpacken, dann CircuitRunner starten. Die Ordner
+  "assets" und "levels" muessen daneben liegen. Installiert wird nichts;
+  der Spielstand liegt in der Datei circuitrunner.save im selben Ordner.
+
+  Windows: Das Programm ist nicht signiert. Meldet sich SmartScreen, auf
+  "Weitere Informationen" und dann "Trotzdem ausfuehren" klicken.
+
+Steuerung
+  Pfeile oder WASD   bewegen und schieben
+  Leer / Enter       bestaetigen, weiter
+  R                  Level neu starten
+  P / C / T          Passwort, Weitermachen, Feind-Tempo (im Menue)
+  F5 / F6            Loesung aufzeichnen / abspielen
+  M, F1 bis F4       Musik an/aus, Lautstaerke
+  Esc                zurueck
+  Ein Gamepad geht auch.
+
+Mehr Level
+  Level-Sets im Originalformat (.dat, .ccl) gibt es zum Beispiel bei
+  https://bitbusters.club/ -- unter Windows die Datei auf LevelKonverter.exe
+  ziehen, unter Linux:  ./LevelKonverter CCLP1.dat
+  Beim naechsten Start steht das Set im Menue.
+
+------------------------------------------------------------------------------
+
+Starting
+  Unpack the whole archive first, then start CircuitRunner. The folders
+  "assets" and "levels" have to stay next to it. Nothing is installed; your
+  progress is kept in circuitrunner.save in the same folder.
+
+  Windows: the program is not signed. If SmartScreen steps in, choose "More
+  info" and then "Run anyway".
+
+Controls
+  Arrows or WASD     move and push
+  Space / Enter      confirm, next
+  R                  restart the level
+  P / C / T          password, continue, robot speed (in the menu)
+  F5 / F6            record / play back a solution
+  M, F1 to F4        music on/off, volume
+  Esc                back
+  A gamepad works as well.
+
+More levels
+  Level sets in the original format (.dat, .ccl) are available at
+  https://bitbusters.club/, for example. On Windows drop the file onto
+  LevelKonverter.exe, on Linux run:  ./LevelKonverter CCLP1.dat
+  The set is in the menu the next time you start the game.
+
+------------------------------------------------------------------------------
+
+Lizenz / Licence: MIT oder/or Apache-2.0 (LICENSE-MIT, LICENSE-APACHE).
+Musik / Music: Juhani Junkala (CC0). Klaenge / Sounds: Kenney (CC0).
+Schrift / Font: Roboto (Apache-2.0). Siehe/see assets/*/CREDITS.txt.
+Bestandteile der Laufzeit / Runtime components: THIRD-PARTY-NOTICES.txt
+
+"Chip's Challenge" ist eine Marke ihrer Rechteinhaber; dieses Spiel ist davon
+unabhaengig. / "Chip's Challenge" is a trademark of its owners; this game is
+independent of them.
